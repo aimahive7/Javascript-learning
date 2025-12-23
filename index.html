@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Master - Learn, Practice & Excel</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <style>
+        .sidebar-item.active { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+        .tab-btn.active { border-bottom: 3px solid #3b82f6; color: #3b82f6; }
+        .topic-section { display: none; }
+        .topic-section.active { display: block; }
+        .code-editor { font-family: 'Consolas', 'Monaco', monospace; }
+        .success-msg { background: #10b981; }
+        .error-msg { background: #ef4444; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.3s ease-out; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #0ea5e9 100%); }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-blue-600 font-bold text-xl">JS</span>
+                    </div>
+                    <h1 class="text-2xl font-bold">JavaScript Master</h1>
+                </div>
+                <nav class="hidden md:flex gap-6">
+                    <a href="#" onclick="showSection('learn')" class="hover:text-blue-200 transition">Learn</a>
+                    <a href="#" onclick="showSection('practice')" class="hover:text-blue-200 transition">Practice</a>
+                    <a href="#" onclick="showSection('mcq')" class="hover:text-blue-200 transition">MCQ Quiz</a>
+                    <a href="#" onclick="showSection('interview')" class="hover:text-blue-200 transition">Interview</a>
+                    <a href="#" onclick="showSection('error-handler')" class="hover:text-blue-200 transition">Error Handler</a>
+                </nav>
+                <button id="mobileMenuBtn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-64 bg-gray-900 text-white min-h-screen overflow-y-auto fixed left-0 top-16 transition-transform transform -translate-x-full md:translate-x-0 z-40">
+            <div class="p-4">
+                <input type="text" id="searchTopics" placeholder="Search topics..." class="w-full px-3 py-2 bg-gray-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <nav id="topicNav" class="p-2">
+                <!-- Topics will be populated by JavaScript -->
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="flex-1 md:ml-64 p-6 mt-16">
+            <!-- Learn Section -->
+            <section id="learn" class="topic-section active animate-fade">
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 id="topicTitle" class="text-3xl font-bold text-gray-800">Welcome to JavaScript Master</h2>
+                        <div class="flex gap-2">
+                            <button onclick="prevTopic()" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition">← Previous</button>
+                            <button onclick="nextTopic()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Next →</button>
+                        </div>
+                    </div>
+                    <div id="topicContent" class="prose max-w-none">
+                        <!-- Content will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Section -->
+            <section id="practice" class="topic-section animate-fade">
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Code Editor</h2>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Exercise:</label>
+                            <select id="exerciseSelect" onchange="loadExercise()" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="0">Hello World</option>
+                                <option value="1">Variables & Data Types</option>
+                                <option value="2">Functions</option>
+                                <option value="3">Arrays</option>
+                                <option value="4">Objects</option>
+                                <option value="5">Loops</option>
+                                <option value="6">Conditionals</option>
+                                <option value="7">Promises</option>
+                                <option value="8">Classes</option>
+                                <option value="9">DOM Manipulation</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Exercise Description:</label>
+                            <div id="exerciseDesc" class="bg-blue-50 p-4 rounded-lg text-gray-700"></div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Code:</label>
+                            <textarea id="codeEditor" class="w-full h-48 code-editor px-4 py-3 bg-gray-900 text-green-400 rounded-lg focus:outline-none resize-none font-mono text-sm" spellcheck="false">// Write your JavaScript code here
+console.log("Hello, World!");
+</textarea>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="runCode()" class="flex-1 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Run Code
+                            </button>
+                            <button onclick="resetCode()" class="px-6 py-3 bg-gray-500 text-white font-semibold rounded-lg hover:bg-gray-600 transition">Reset</button>
+                            <button onclick="showSolution()" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition">Show Solution</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Output</h2>
+                        <div id="output" class="bg-black text-green-400 p-4 rounded-lg h-64 overflow-auto font-mono text-sm"></div>
+                        <div id="testResults" class="mt-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MCQ Section -->
+            <section id="mcq" class="topic-section animate-fade">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800">JavaScript MCQ Quiz</h2>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-blue-100 px-4 py-2 rounded-lg">
+                                    <span class="text-sm text-gray-600">Question:</span>
+                                    <span id="currentQ" class="font-bold text-blue-600">1</span> / <span id="totalQ">10</span>
+                                </div>
+                                <div class="bg-green-100 px-4 py-2 rounded-lg">
+                                    <span class="text-sm text-gray-600">Score:</span>
+                                    <span id="score" class="font-bold text-green-600">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <select id="mcqCategory" onchange="loadMCQs()" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="basics">JavaScript Basics</option>
+                                <option value="functions">Functions & Scope</option>
+                                <option value="objects">Objects & Prototypes</option>
+                                <option value="async">Async JavaScript</option>
+                                <option value="dom">DOM & Events</option>
+                                <option value="advanced">Advanced Concepts</option>
+                            </select>
+                        </div>
+                        <div id="mcqQuestion" class="text-xl text-gray-800 mb-6"></div>
+                        <div id="mcqOptions" class="space-y-3"></div>
+                        <div class="flex justify-between mt-6">
+                            <button onclick="prevMCQ()" class="px-6 py-3 bg-gray-200 rounded-lg hover:bg-gray-300 transition">Previous</button>
+                            <button onclick="checkAnswer()" id="checkBtn" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Check Answer</button>
+                            <button onclick="nextMCQ()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">Next</button>
+                        </div>
+                        <div id="mcqResult" class="mt-4 p-4 rounded-lg hidden"></div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Quiz Results</h3>
+                        <div id="quizProgress" class="space-y-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interview Section -->
+            <section id="interview" class="topic-section animate-fade">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Interview Questions & Answers</h2>
+                        <div class="mb-4">
+                            <select id="interviewCategory" onchange="loadInterviewQuestions()" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Topics</option>
+                                <option value="basics">Basics</option>
+                                <option value="functions">Functions</option>
+                                <option value="objects">Objects</option>
+                                <option value="async">Async & Promises</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div id="interviewQuestions" class="space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Handler Section -->
+            <section id="error-handler" class="topic-section animate-fade">
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Error Playground</h2>
+                        <p class="text-gray-600 mb-4">Try to cause and fix JavaScript errors:</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Error Type:</label>
+                            <select id="errorType" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="reference">ReferenceError</option>
+                                <option value="type">TypeError</option>
+                                <option value="syntax">SyntaxError</option>
+                                <option value="range">RangeError</option>
+                                <option value="custom">Custom Error</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Code:</label>
+                            <textarea id="errorCode" class="w-full h-48 code-editor px-4 py-3 bg-gray-900 text-green-400 rounded-lg focus:outline-none resize-none font-mono text-sm" spellcheck="false">// Try to cause an error
+console.log(undefinedVariable);</textarea>
+                        </div>
+                        <button onclick="runErrorCode()" class="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition mb-4">Run & Catch Error</button>
+                        <button onclick="fixError()" class="w-full px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition">Show Fix</button>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Error Output</h3>
+                            <div id="errorOutput" class="bg-black text-red-400 p-4 rounded-lg font-mono text-sm h-40 overflow-auto"></div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Error Explanation</h3>
+                            <div id="errorExplanation" class="space-y-4 text-gray-700"></div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Try-Catch Demo</h3>
+                            <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto text-sm"><code>try {
+    // Code that might throw error
+    const result = riskyFunction();
+} catch (error) {
+    // Handle the error
+    console.error('Error:', error.message);
+} finally {
+    // Always runs
+    console.log('Cleanup code');
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden md:hidden">
+        <div class="bg-gray-900 w-64 h-full p-4">
+            <div class="flex justify-end mb-4">
+                <button onclick="toggleMobileMenu()" class="text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="#" onclick="showSection('learn'); toggleMobileMenu()" class="block px-4 py-2 hover:bg-gray-800 rounded-lg">Learn</a>
+                <a href="#" onclick="showSection('practice'); toggleMobileMenu()" class="block px-4 py-2 hover:bg-gray-800 rounded-lg">Practice</a>
+                <a href="#" onclick="showSection('mcq'); toggleMobileMenu()" class="block px-4 py-2 hover:bg-gray-800 rounded-lg">MCQ Quiz</a>
+                <a href="#" onclick="showSection('interview'); toggleMobileMenu()" class="block px-4 py-2 hover:bg-gray-800 rounded-lg">Interview</a>
+                <a href="#" onclick="showSection('error-handler'); toggleMobileMenu()" class="block px-4 py-2 hover:bg-gray-800 rounded-lg">Error Handler</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 transition-transform duration-300 z-50"></div>
+
+    <script>
+        // JavaScript Topics Data
+        const topics = [
+            { id: 'intro', title: 'Introduction to JavaScript', category: 'Introduction', content: `
+                <h3 class="text-xl font-semibold mb-3">What is JavaScript?</h3>
+                <p class="mb-4">JavaScript is a versatile, high-level programming language that powers interactive web experiences. Originally created for web browsers, it has evolved into one of the most popular programming languages in the world.</p>
+                <h4 class="text-lg font-semibold mb-2">Key Features:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li>Dynamic typing and interpreted execution</li>
+                    <li>First-class functions (functions as values)</li>
+                    <li>Prototype-based object orientation</li>
+                    <li>Event-driven programming model</li>
+                    <li>Non-blocking I/O with async/await</li>
+                </ul>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+                    <p class="font-medium">Note: JavaScript is not Java! They are completely different languages despite the similar name.</p>
+                </div>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Your first JavaScript code
+console.log("Hello, JavaScript!");
+
+// Output: Hello, JavaScript!</code></pre>
+            `},
+            { id: 'hello-world', title: 'Hello, World!', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">Your First JavaScript Program</h3>
+                <p class="mb-4">The traditional "Hello, World!" program is the simplest code to write when learning a new language.</p>
+                <h4 class="text-lg font-semibold mb-2">Ways to Execute JavaScript:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>Browser Console:</strong> Type directly in DevTools</li>
+                    <li><strong>Script Tag:</strong> <code>&lt;script&gt;...&lt;/script&gt;</code> in HTML</li>
+                    <li><strong>External File:</strong> <code>&lt;script src="file.js"&gt;&lt;/script&gt;</code></li>
+                    <li><strong>Node.js:</strong> Run <code>node filename.js</code> in terminal</li>
+                </ul>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Method 1: Using console.log()
+console.log("Hello, World!");
+
+// Method 2: Using alert (in browser)
+alert("Hello, World!");
+
+// Method 3: Writing to HTML document
+document.write("Hello, World!");</code></pre>
+            `},
+            { id: 'variables', title: 'Variables', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">Variables in JavaScript</h3>
+                <p class="mb-4">Variables are containers for storing data values. JavaScript has three ways to declare variables.</p>
+                <h4 class="text-lg font-semibold mb-2">Declaration Types:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>var:</strong> Function-scoped, can be redeclared (old way)</li>
+                    <li><strong>let:</strong> Block-scoped, can be reassigned</li>
+                    <li><strong>const:</strong> Block-scoped, cannot be reassigned</li>
+                </ul>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// var - function scoped
+var name = "John";
+var name = "Jane"; // Redeclaration allowed
+
+// let - block scoped
+let age = 25;
+age = 26; // Reassignment allowed
+// let age = 27; // Error: Cannot redeclare
+
+// const - block scoped, immutable binding
+const PI = 3.14159;
+// PI = 3.14; // Error: Assignment to constant variable
+
+// Best practice: Use const by default, let when needed
+const fruits = ["apple", "banana"];
+fruits.push("orange"); // Works - modifying array content
+fruits = ["mango"]; // Error - reassigning const</code></pre>
+            `},
+            { id: 'data-types', title: 'Data Types', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Data Types</h3>
+                <p class="mb-4">JavaScript has dynamic typing, meaning the same variable can hold different types of values.</p>
+                <h4 class="text-lg font-semibold mb-2">Primitive Types:</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                    <div class="bg-blue-100 p-3 rounded-lg text-center"><strong>String</strong><br><code>"text"</code></div>
+                    <div class="bg-green-100 p-3 rounded-lg text-center"><strong>Number</strong><br><code>42, 3.14</code></div>
+                    <div class="bg-yellow-100 p-3 rounded-lg text-center"><strong>BigInt</strong><br><code>BigInt(9007199254740991)</code></div>
+                    <div class="bg-red-100 p-3 rounded-lg text-center"><strong>Boolean</strong><br><code>true, false</code></div>
+                    <div class="bg-purple-100 p-3 rounded-lg text-center"><strong>undefined</strong><br><code>undefined</code></div>
+                    <div class="bg-gray-100 p-3 rounded-lg text-center"><strong>null</strong><br><code>null</code></div>
+                    <div class="bg-indigo-100 p-3 rounded-lg text-center"><strong>Symbol</strong><br><code>Symbol("id")</code></div>
+                </div>
+                <h4 class="text-lg font-semibold mb-2">Complex Type:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>Object:</strong> Collections of data (objects, arrays, functions)</li>
+                </ul>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Primitives
+let str = "Hello";       // String
+let num = 42;            // Number
+let big = 123n;          // BigInt
+let bool = true;         // Boolean
+let und = undefined;     // undefined
+let nul = null;          // null (object type!)
+let sym = Symbol("id");  // Symbol
+
+// Object
+let obj = { name: "John", age: 30 };
+let arr = [1, 2, 3, 4, 5];
+let func = function() { return "Hello"; };
+
+// Check types
+console.log(typeof str);   // "string"
+console.log(typeof nul);   // "object" (historical bug)
+console.log(typeof func);  // "function"</code></pre>
+            `},
+            { id: 'operators', title: 'Operators', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Operators</h3>
+                <h4 class="text-lg font-semibold mb-2">Arithmetic Operators:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Basic arithmetic
+10 + 5  // Addition: 15
+10 - 5  // Subtraction: 5
+10 * 5  // Multiplication: 50
+10 / 5  // Division: 2
+10 % 3  // Modulo: 1
+2 ** 3  // Exponentiation: 8
+
+// Increment/Decrement
+let x = 5;
+x++     // Post-increment: 5 (then x becomes 6)
+++x     // Pre-increment: 6
+x--     // Post-decrement: 5
+--x     // Pre-decrement: 4</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Comparison Operators:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Loose equality (values only)
+5 == "5"      // true
+5 != "5"      // false
+
+// Strict equality (values and types)
+5 === "5"     // false
+5 !== "5"     // true
+
+// Relational
+10 > 5        // true
+10 < 5        // false
+10 >= 10      // true
+5 <= 10       // true</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Logical Operators:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// AND, OR, NOT
+true && false    // false (AND)
+true || false    // true (OR)
+!true            // false (NOT)
+
+// Short-circuit evaluation
+const name = userName || "Guest";  // Uses default
+const data = cache && cache.get(); // Safe access</code></pre>
+            `},
+            { id: 'conditionals', title: 'Conditional Branching', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">Conditional Statements</h3>
+                <p class="mb-4">Conditional statements allow you to execute different code based on conditions.</p>
+                <h4 class="text-lg font-semibold mb-2">if-else Statement:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Simple if
+if (age >= 18) {
+    console.log("Adult");
+}
+
+// if-else
+if (score >= 60) {
+    console.log("Pass");
+} else {
+    console.log("Fail");
+}
+
+// if-else if-else
+if (grade >= 90) {
+    console.log("A");
+} else if (grade >= 80) {
+    console.log("B");
+} else if (grade >= 70) {
+    console.log("C");
+} else {
+    console.log("F");
+}</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Ternary Operator:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// condition ? exprIfTrue : exprIfFalse
+const status = age >= 18 ? "Adult" : "Minor";
+
+// Chaining ternaries (use sparingly)
+const grade = score >= 90 ? "A" : 
+              score >= 80 ? "B" : 
+              score >= 70 ? "C" : "F";</code></pre>
+                <h4 class="text-lg font-semibold mb-2">switch Statement:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+    case 2:
+        console.log("Tuesday");
+        break;
+    case 3:
+        console.log("Wednesday");
+        break;
+    default:
+        console.log("Invalid day");
+}</code></pre>
+            `},
+            { id: 'loops', title: 'Loops', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">Loops in JavaScript</h3>
+                <p class="mb-4">Loops allow you to execute a block of code multiple times.</p>
+                <h4 class="text-lg font-semibold mb-2">while Loop:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// while - runs while condition is true
+let i = 0;
+while (i < 5) {
+    console.log(i);
+    i++;
+}
+// Output: 0, 1, 2, 3, 4</code></pre>
+                <h4 class="text-lg font-semibold mb-2">do-while Loop:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// do-while - runs at least once
+let j = 0;
+do {
+    console.log(j);
+    j++;
+} while (j < 5);
+// Output: 0, 1, 2, 3, 4</code></pre>
+                <h4 class="text-lg font-semibold mb-2">for Loop:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Traditional for loop
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+
+// for...of (for arrays/iterables)
+const arr = [1, 2, 3];
+for (const num of arr) {
+    console.log(num);
+}
+
+// for...in (for object properties)
+const obj = { a: 1, b: 2, c: 3 };
+for (const key in obj) {
+    console.log(key, obj[key]);
+}</code></pre>
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                    <p class="font-medium">Tip: Use <code>break</code> to exit a loop early, and <code>continue</code> to skip to the next iteration.</p>
+                </div>
+            `},
+            { id: 'functions', title: 'Functions', category: 'Fundamentals', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Functions</h3>
+                <p class="mb-4">Functions are reusable blocks of code that perform specific tasks.</p>
+                <h4 class="text-lg font-semibold mb-2">Function Declaration:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Named function
+function greet(name) {
+    return "Hello, " + name + "!";
+}
+
+// Function with default parameters
+function greet(name = "Guest") {
+    return "Hello, " + name + "!";
+}
+
+// Multiple parameters
+function add(a, b) {
+    return a + b;
+}
+
+console.log(greet("John"));  // "Hello, John!"
+console.log(add(5, 3));      // 8</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Function Expression:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Anonymous function expression
+const multiply = function(x, y) {
+    return x * y;
+};
+
+// Arrow function (ES6)
+const multiply = (x, y) => x * y;
+
+// With curly braces - explicit return
+const multiply = (x, y) => {
+    return x * y;
+};
+
+// Single parameter - no parentheses needed
+const square = x => x * x;</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Rest Parameters:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Collect remaining arguments into array
+function sum(...numbers) {
+    return numbers.reduce((a, b) => a + b, 0);
+}
+
+console.log(sum(1, 2, 3, 4, 5));  // 15
+
+// With regular parameters
+function greet(greeting, ...names) {
+    return names.map(name => greeting + ", " + name + "!");
+}
+
+console.log(greet("Hello", "John", "Jane")); 
+// ["Hello, John!", "Hello, Jane!"]</code></pre>
+            `},
+            { id: 'arrays', title: 'Arrays', category: 'Data Types', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Arrays</h3>
+                <p class="mb-4">Arrays are ordered collections of values that can hold any data type.</p>
+                <h4 class="text-lg font-semibold mb-2">Creating Arrays:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Array literal
+const fruits = ["apple", "banana", "orange"];
+
+// Array constructor
+const nums = new Array(1, 2, 3, 4, 5);
+
+// Sparse array
+const sparse = [1, , 3];  // [1, undefined, 3]
+
+// Accessing elements (zero-indexed)
+fruits[0];    // "apple"
+fruits[1];    // "banana"
+fruits.length // 3</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Common Array Methods:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>const arr = [1, 2, 3, 4, 5];
+
+// Transform
+arr.map(x => x * 2)      // [2, 4, 6, 8, 10]
+arr.filter(x => x > 2)   // [3, 4, 5]
+arr.reduce((a, b) => a + b)  // 15
+
+// Search
+arr.find(x => x > 3)     // 4
+arr.findIndex(x => x === 3)  // 2
+arr.includes(3)          // true
+
+// Mutate
+arr.push(6)              // Adds to end
+arr.pop()                // Removes from end
+arr.shift()              // Removes from start
+arr.unshift(0)           // Adds to start
+arr.splice(2, 1, "new")  // Removes/replaces elements</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Iteration:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>const nums = [1, 2, 3];
+
+// forEach - execute for each element
+nums.forEach((num, index) => {
+    console.log(num * 2);
+});
+
+// for...of - iterate values
+for (const num of nums) {
+    console.log(num);
+}</code></pre>
+            `},
+            { id: 'objects', title: 'Objects', category: 'Data Types', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Objects</h3>
+                <p class="mb-4">Objects are collections of key-value pairs that store data and functionality.</p>
+                <h4 class="text-lg font-semibold mb-2">Creating Objects:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Object literal
+const person = {
+    name: "John",
+    age: 30,
+    isStudent: false
+};
+
+// Constructor function
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+}
+const john = new Person("John", 30);
+
+// ES6 Class
+class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+
+// Accessing properties
+person.name      // Dot notation
+person["name"]   // Bracket notation</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Methods and 'this':</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>const person = {
+    name: "John",
+    greet() {
+        return "Hello, " + this.name;
+    },
+    // Computed property name
+    ["say" + "Bye"]: function() {
+        return "Bye, " + this.name;
+    }
+};
+
+console.log(person.greet());  // "Hello, John"</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Object Methods:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>const obj = { a: 1, b: 2, c: 3 };
+
+// Get keys/values/entries
+Object.keys(obj)     // ["a", "b", "c"]
+Object.values(obj)   // [1, 2, 3]
+Object.entries(obj)  // [["a", 1], ["b", 2], ["c", 3]]
+
+// Clone object
+const clone = Object.assign({}, obj);
+const clone2 = { ...obj };  // Spread operator
+
+// Merge objects
+const merged = { ...obj, d: 4 };
+
+// Check property
+"name" in obj        // true
+obj.hasOwnProperty("name")  // true</code></pre>
+            `},
+            { id: 'promises', title: 'Promises & Async', category: 'Async', content: `
+                <h3 class="text-xl font-semibold mb-3">Promises and Async/Await</h3>
+                <p class="mb-4">Promises handle asynchronous operations in a cleaner, more manageable way.</p>
+                <h4 class="text-lg font-semibold mb-2">Promise States:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>pending:</strong> Initial state</li>
+                    <li><strong>fulfilled:</strong> Operation completed successfully</li>
+                    <li><strong>rejected:</strong> Operation failed</li>
+                </ul>
+                <h4 class="text-lg font-semibold mb-2">Creating Promises:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Promise constructor
+const myPromise = new Promise((resolve, reject) => {
+    const success = true;
+    
+    if (success) {
+        resolve("Operation succeeded!");
+    } else {
+        reject("Operation failed!");
+    }
+});
+
+// Promise.all - wait for all promises
+Promise.all([
+    fetch('/api1').then(r => r.json()),
+    fetch('/api2').then(r => r.json())
+]).then(([data1, data2]) => {
+    console.log(data1, data2);
+});</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Async/Await:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Async function
+async function fetchData() {
+    try {
+        const response = await fetch('/api/data');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error:', error);
+        throw error;
+    }
+}
+
+// Arrow async function
+const fetchData = async () => {
+    const response = await fetch('/api/data');
+    return response.json();
+};</code></pre>
+            `},
+            { id: 'classes', title: 'Classes', category: 'OOP', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Classes</h3>
+                <p class="mb-4">Classes provide a cleaner syntax for creating objects and implementing inheritance.</p>
+                <h4 class="text-lg font-semibold mb-2">Class Declaration:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Basic class
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    speak() {
+        console.log(this.name + " makes a sound.");
+    }
+}
+
+const dog = new Animal("Dog");
+dog.speak();  // "Dog makes a sound."</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Inheritance:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>class Dog extends Animal {
+    constructor(name, breed) {
+        super(name);  // Call parent constructor
+        this.breed = breed;
+    }
+    
+    speak() {
+        console.log(this.name + " barks!");
+    }
+}
+
+const buddy = new Dog("Buddy", "Golden Retriever");
+buddy.speak();  // "Buddy barks!"
+console.log(buddy.breed);  // "Golden Retriever"</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Getters and Setters:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>class Rectangle {
+    constructor(width, height) {
+        this._width = width;    // Convention: private-ish
+        this._height = height;
+    }
+    
+    // Getter
+    get area() {
+        return this._width * this._height;
+    }
+    
+    // Setter
+    set width(value) {
+        if (value <= 0) throw new Error("Invalid width");
+        this._width = value;
+    }
+}
+
+const rect = new Rectangle(5, 3);
+console.log(rect.area);  // 15 (using getter)</code></pre>
+            `},
+            { id: 'error-handling', title: 'Error Handling', category: 'Error Handling', content: `
+                <h3 class="text-xl font-semibold mb-3">Error Handling in JavaScript</h3>
+                <p class="mb-4">JavaScript provides robust error handling mechanisms to gracefully manage runtime errors.</p>
+                <h4 class="text-lg font-semibold mb-2">try-catch-finally:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>try {
+    // Code that might throw an error
+    const result = riskyOperation();
+    console.log("Result:", result);
+} catch (error) {
+    // Handle the error
+    console.error("Error occurred:", error.message);
+} finally {
+    // Always executes, regardless of error
+    console.log("Cleanup code runs");
+}</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Throwing Custom Errors:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Throw built-in errors
+function validateAge(age) {
+    if (age < 0) {
+        throw new RangeError("Age cannot be negative");
+    }
+    if (typeof age !== "number") {
+        throw new TypeError("Age must be a number");
+    }
+    if (age < 18) {
+        throw new Error("Must be 18 or older");
+    }
+}
+
+// Custom error class
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+    }
+}</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Error Types:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>SyntaxError:</strong> Invalid code syntax</li>
+                    <li><strong>ReferenceError:</strong> Using undefined variable</li>
+                    <li><strong>TypeError:</strong> Operation on incompatible type</li>
+                    <li><strong>RangeError:</strong> Value outside valid range</li>
+                    <li><strong>EvalError:</strong> Error in eval() function</li>
+                </ul>
+            `},
+            { id: 'closures', title: 'Closures & Scope', category: 'Advanced', content: `
+                <h3 class="text-xl font-semibold mb-3">Closures and Scope</h3>
+                <p class="mb-4">Closures allow functions to access variables from their outer (enclosing) scope even after the outer function has returned.</p>
+                <h4 class="text-lg font-semibold mb-2">Understanding Scope:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Global scope
+const globalVar = "I'm global";
+
+function outer() {
+    // Function scope
+    const outerVar = "I'm outer";
+    
+    function inner() {
+        // Inner scope can access outer variables
+        const innerVar = "I'm inner";
+        console.log(globalVar);  // ✓ Accessible
+        console.log(outerVar);   // ✓ Accessible
+        console.log(innerVar);   // ✓ Accessible
+    }
+    
+    inner();
+}
+
+outer();</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Closure Example:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Counter with closure
+function createCounter() {
+    let count = 0;  // Private variable
+    
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = createCounter();
+console.log(counter());  // 1
+console.log(counter());  // 2
+console.log(counter());  // 3
+
+// Each counter is independent
+const counter2 = createCounter();
+console.log(counter2());  // 1</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Practical Use Cases:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Module pattern
+const calculator = (function() {
+    let result = 0;
+    
+    return {
+        add(x) { result += x; return this; },
+        subtract(x) { result -= x; return this; },
+        getResult() { return result; },
+        reset() { result = 0; return this; }
+    };
+})();
+
+calculator.add(10).add(5).subtract(3);
+console.log(calculator.getResult());  // 12</code></pre>
+            `},
+            { id: 'dom', title: 'DOM Manipulation', category: 'DOM', content: `
+                <h3 class="text-xl font-semibold mb-3">DOM Manipulation</h3>
+                <p class="mb-4">The Document Object Model (DOM) represents HTML documents as a tree of objects that JavaScript can manipulate.</p>
+                <h4 class="text-lg font-semibold mb-2">Selecting Elements:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// By ID (returns single element)
+const element = document.getElementById("myId");
+
+// By class (returns HTMLCollection)
+const elements = document.getElementsByClassName("myClass");
+
+// By tag name (returns HTMLCollection)
+const divs = document.getElementsByTagName("div");
+
+// By CSS selector (returns first match)
+const element = document.querySelector(".myClass");
+
+// By CSS selector (returns all matches)
+const elements = document.querySelectorAll(".myClass");</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Modifying Elements:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>const element = document.querySelector("#myElement");
+
+// Text content
+element.textContent = "New text";
+element.innerHTML = "<strong>Bold</strong>";
+
+// Attributes
+element.setAttribute("src", "image.jpg");
+element.getAttribute("src");
+element.removeAttribute("disabled");
+
+// Classes
+element.classList.add("new-class");
+element.classList.remove("old-class");
+element.classList.toggle("active");
+element.classList.contains("active");
+
+// Styles
+element.style.color = "red";
+element.style.backgroundColor = "#fff";</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Creating and Removing Elements:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Create new element
+const newDiv = document.createElement("div");
+newDiv.textContent = "I'm new!";
+newDiv.className = "highlight";
+
+// Add to DOM
+document.body.appendChild(newDiv);
+parentElement.append(newDiv);      // Add multiple
+parentElement.prepend(newDiv);     // Add at start
+parentElement.before(newDiv);      // Before parent
+parentElement.after(newDiv);       // After parent
+
+// Remove
+element.remove();
+parentElement.removeChild(element);</code></pre>
+            `},
+            { id: 'es6-features', title: 'ES6+ Features', category: 'Advanced', content: `
+                <h3 class="text-xl font-semibold mb-3">Modern JavaScript (ES6+) Features</h3>
+                <p class="mb-4">ES6 (ECMAScript 2015) and later versions introduced many powerful features.</p>
+                <h4 class="text-lg font-semibold mb-2">Destructuring:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Array destructuring
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+// first = 1, second = 2, rest = [3, 4, 5]
+
+// Object destructuring
+const person = { name: "John", age: 30, city: "NYC" };
+const { name, age } = person;
+// name = "John", age = 30
+
+// Rename during destructuring
+const { name: personName } = person;
+
+// Default values
+const { country = "USA" } = person;</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Spread Operator:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Spread in arrays
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5];  // [1, 2, 3, 4, 5]
+
+// Spread in objects
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3 };  // { a: 1, b: 2, c: 3 }
+
+// Merge objects
+const merged = { ...obj1, ...obj2 };
+
+// Copy array/object
+const copy = [...arr1];
+const objCopy = { ...obj1 };</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Template Literals:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Multi-line strings
+const multiLine = \`
+    This is a
+    multi-line string
+\`;
+
+// String interpolation
+const name = "John";
+const greeting = \`Hello, \${name}!\`;
+
+// Expression interpolation
+const a = 5, b = 10;
+console.log(\`Sum: \${a + b}\`);  // "Sum: 15"</code></pre>
+            `},
+            { id: 'modules', title: 'Modules', category: 'Modules', content: `
+                <h3 class="text-xl font-semibold mb-3">JavaScript Modules</h3>
+                <p class="mb-4">Modules allow you to split code into separate files and import/export functionality.</p>
+                <h4 class="text-lg font-semibold mb-2">Exporting:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Named exports
+export const PI = 3.14159;
+export function add(a, b) {
+    return a + b;
+}
+
+// Export list
+const multiply = (a, b) => a * b;
+const divide = (a, b) => a / b;
+export { multiply, divide };
+
+// Default export
+export default function subtract(a, b) {
+    return a - b;
+}</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Importing:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Named imports
+import { add, PI } from './math.js';
+import { add as sum } from './math.js';  // Rename
+
+// Import all as namespace
+import * as math from './math.js';
+math.add(2, 3);           // 5
+math.PI;                  // 3.14159
+
+// Default import
+import subtract from './math.js';
+import myFunction from './math.js';  // Can use any name
+
+// Combined import
+import subtract, { add, PI } from './math.js';</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Dynamic Imports:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// Lazy loading with dynamic imports
+async function loadModule() {
+    try {
+        const module = await import('./module.js');
+        module.default();  // Call default export
+        module.namedFunc();  // Call named export
+    } catch (error) {
+        console.error("Module failed to load:", error);
+    }
+}
+
+// Only loads when called
+loadModule();</code></pre>
+            `},
+            { id: 'generators', title: 'Generators', category: 'Advanced', content: `
+                <h3 class="text-xl font-semibold mb-3">Generators</h3>
+                <p class="mb-4">Generators are functions that can be paused and resumed, yielding multiple values over time.</p>
+                <h4 class="text-lg font-semibold mb-2">Creating Generators:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Generator function with *
+function* numberGenerator() {
+    yield 1;
+    yield 2;
+    yield 3;
+    return 4;
+}
+
+const gen = numberGenerator();
+console.log(gen.next());  // { value: 1, done: false }
+console.log(gen.next());  // { value: 2, done: false }
+console.log(gen.next());  // { value: 3, done: false }
+console.log(gen.next());  // { value: 4, done: true }
+console.log(gen.next());  // { value: undefined, done: true }</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Infinite Sequence:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto mb-4"><code>// Infinite counter
+function* infiniteCounter() {
+    let num = 0;
+    while (true) {
+        yield num++;
+    }
+}
+
+const counter = infiniteCounter();
+console.log(counter.next().value);  // 0
+console.log(counter.next().value);  // 1
+
+// Fibonacci sequence
+function* fibonacci() {
+    let a = 0, b = 1;
+    while (true) {
+        yield a;
+        [a, b] = [b, a + b];
+    }
+}</code></pre>
+                <h4 class="text-lg font-semibold mb-2">Delegating Generators:</h4>
+                <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-auto"><code>// yield* delegates to another generator
+function* innerGenerator() {
+    yield "a";
+    yield "b";
+}
+
+function* outerGenerator() {
+    yield 1;
+    yield* innerGenerator();  // Delegates
+    yield 2;
+}
+
+const gen = outerGenerator();
+console.log(gen.next().value);  // 1
+console.log(gen.next().value);  // "a"
+console.log(gen.next().value);  // "b"
+console.log(gen.next().value);  // 2</code></pre>
+            `}
+        ];
+
+        // Exercise Data
+        const exercises = [
+            {
+                title: "Hello World",
+                desc: "Write a program that prints 'Hello, World!' to the console.",
+                starter: `// Write your JavaScript code here
+console.log("Hello, World!");`,
+                solution: `console.log("Hello, World!");`
+            },
+            {
+                title: "Variables & Data Types",
+                desc: "Declare variables of different data types and log them to the console.",
+                starter: `// Declare a string variable called name
+// Declare a number variable called age
+// Declare a boolean variable called isStudent
+// Log all three variables to the console
+
+let name = "John";
+let age = 25;
+let isStudent = true;
+console.log(name, age, isStudent);`,
+                solution: `let name = "John";
+let age = 25;
+let isStudent = true;
+console.log("Name:", name);
+console.log("Age:", age);
+console.log("Is Student:", isStudent);`
+            },
+            {
+                title: "Functions",
+                desc: "Create a function that takes two numbers and returns their sum.",
+                starter: `// Create a function called 'add' that takes two parameters
+// The function should return the sum of the two numbers
+
+function add(a, b) {
+    // Your code here
+}
+
+console.log(add(5, 3)); // Should output: 8`,
+                solution: `function add(a, b) {
+    return a + b;
+}
+
+console.log(add(5, 3)); // Output: 8`
+            },
+            {
+                title: "Arrays",
+                desc: "Create an array of numbers and use array methods to filter numbers greater than 10.",
+                starter: `// Create an array with numbers: [5, 12, 8, 15, 3, 20]
+// Use filter method to get numbers greater than 10
+// Log the result
+
+const numbers = [5, 12, 8, 15, 3, 20];
+const filtered = numbers.filter(num => num > 10);
+console.log(filtered);`,
+                solution: `const numbers = [5, 12, 8, 15, 3, 20];
+const filtered = numbers.filter(num => num > 10);
+console.log("Numbers > 10:", filtered);`
+            },
+            {
+                title: "Objects",
+                desc: "Create an object representing a person with name, age, and a greet method.",
+                starter: `// Create an object called 'person' with:
+// - name: "Alice"
+// - age: 28
+// - greet: a method that returns "Hello, I'm [name]"
+
+const person = {
+    // Your code here
+};
+
+console.log(person.greet());`,
+                solution: `const person = {
+    name: "Alice",
+    age: 28,
+    greet() {
+        return "Hello, I'm " + this.name;
+    }
+};
+
+console.log(person.greet());`
+            },
+            {
+                title: "Loops",
+                desc: "Use a loop to calculate the sum of numbers from 1 to 10.",
+                starter: `// Calculate sum of 1 to 10 using a loop
+// Log the final sum
+
+let sum = 0;
+for (let i = 1; i <= 10; i++) {
+    sum += i;
+}
+console.log("Sum:", sum);`,
+                solution: `let sum = 0;
+for (let i = 1; i <= 10; i++) {
+    sum += i;
+}
+console.log("Sum from 1 to 10:", sum);`
+            },
+            {
+                title: "Conditionals",
+                desc: "Write a function that checks if a number is positive, negative, or zero.",
+                starter: `// Create a function 'checkNumber' that takes a number
+// Returns "Positive" if > 0, "Negative" if < 0, "Zero" if = 0
+
+function checkNumber(num) {
+    // Your code here
+}
+
+console.log(checkNumber(5));   // "Positive"
+console.log(checkNumber(-3));  // "Negative"
+console.log(checkNumber(0));   // "Zero"`,
+                solution: `function checkNumber(num) {
+    if (num > 0) return "Positive";
+    else if (num < 0) return "Negative";
+    else return "Zero";
+}
+
+console.log(checkNumber(5));
+console.log(checkNumber(-3));
+console.log(checkNumber(0));`
+            },
+            {
+                title: "Promises",
+                desc: "Create a promise that resolves after 1 second with a success message.",
+                starter: `// Create a promise that resolves after 1000ms
+// It should resolve with "Operation completed!"
+
+const delayedMessage = new Promise((resolve) => {
+    // Your code here
+});
+
+delayedMessage.then(console.log);`,
+                solution: `const delayedMessage = new Promise((resolve) => {
+    setTimeout(() => {
+        resolve("Operation completed!");
+    }, 1000);
+});
+
+delayedMessage.then(console.log);`
+            },
+            {
+                title: "Classes",
+                desc: "Create a Car class with make, model, and a method to display info.",
+                starter: `// Create a Car class with constructor(make, model)
+// Add a method 'getInfo' that returns "[make] [model]"
+
+class Car {
+    // Your code here
+}
+
+const myCar = new Car("Toyota", "Camry");
+console.log(myCar.getInfo());`,
+                solution: `class Car {
+    constructor(make, model) {
+        this.make = make;
+        this.model = model;
+    }
+    
+    getInfo() {
+        return this.make + " " + this.model;
+    }
+}
+
+const myCar = new Car("Toyota", "Camry");
+console.log(myCar.getInfo());`
+            },
+            {
+                title: "DOM Manipulation",
+                desc: "Select an element and change its text content.",
+                starter: `// HTML: <div id="greeting">Hello</div>
+// Select the element and change its text to "Goodbye!"
+
+// In the browser console, you would do:
+// const element = document.getElementById("greeting");
+// element.textContent = "Goodbye!";
+
+console.log("DOM manipulation exercise - try in browser!");`,
+                solution: `// In browser environment:
+const element = document.getElementById("greeting");
+element.textContent = "Goodbye!";
+
+// Or using querySelector:
+document.querySelector("#greeting").textContent = "Goodbye!";`
+            }
+        ];
+
+        // MCQ Data
+        const mcqData = {
+            basics: [
+                { q: "Which keyword is used to declare a block-scoped variable that cannot be reassigned?", options: ["var", "let", "const", "static"], correct: 2 },
+                { q: "What is the output of typeof null?", options: ["'null'", "'undefined'", "'object'", "'boolean'"], correct: 2 },
+                { q: "Which method adds an element to the end of an array?", options: ["unshift()", "push()", "pop()", "shift()"], correct: 1 },
+                { q: "What is the result of '5' + 3 in JavaScript?", options: ["8", "'8'", "'53'", "NaN"], correct: 2 },
+                { q: "Which operator checks for both value and type equality?", options: ["==", "!=", "===", "!=="], correct: 2 }
+            ],
+            functions: [
+                { q: "What does the rest parameter (...) allow a function to do?", options: ["Access global variables", "Collect multiple arguments into an array", "Return multiple values", "Call other functions"], correct: 1 },
+                { q: "What is the value of 'this' inside a regular function call?", options: ["The function itself", "The global object (window in browser)", "undefined in strict mode", "Both B and C"], correct: 3 },
+                { q: "What does an arrow function not have?", options: ["Parameters", "Function body", "its own 'this' binding", "Return statement"], correct: 2 },
+                { q: "What is a closure in JavaScript?", options: ["A way to close the browser", "A function with access to its outer scope's variables", "A method to end loops", "A type of error"], correct: 1 },
+                { q: "What is hoisting for var declarations?", options: ["Variables are moved to the top of their scope", "Variables are deleted", "Variables become constants", "Nothing special happens"], correct: 0 }
+            ],
+            objects: [
+                { q: "How do you create an object prototype in JavaScript?", options: ["Using the prototype keyword", "Using Object.create()", "Using __proto__ property", "All of the above"], correct: 3 },
+                { q: "What is prototypal inheritance?", options: ["Objects inherit directly from other objects", "Classes inherit from other classes", "Functions inherit from objects", "Nothing special"], correct: 0 },
+                { q: "Which method returns an array of a given object's own enumerable property names?", options: ["Object.values()", "Object.keys()", "Object.entries()", "Object.getNames()"], correct: 1 },
+                { q: "What does Object.assign() do?", options: ["Compares two objects", "Copies properties from one object to another", "Creates a new object type", "Validates object structure"], correct: 1 },
+                { q: "How can you safely access a nested property that might be undefined?", options: ["Using long if-else chains", "Using optional chaining (?.)", "Using try-catch for every access", "Using the || operator"], correct: 1 }
+            ],
+            async: [
+                { q: "What is a Promise in JavaScript?", options: ["A guarantee that code will run", "An object representing eventual completion or failure of an async operation", "A type of loop", "A function declaration"], correct: 1 },
+                { q: "What keyword is used to pause async function execution until a promise resolves?", options: ["await", "yield", "wait", "sleep"], correct: 0 },
+                { q: "What does Promise.all() do?", options: ["Returns the first resolved promise", "Waits for all promises to resolve", "Cancels all pending promises", "Merges promises into one"], correct: 1 },
+                { q: "What is the correct order of promise chain execution?", options: ["Bottom to top", "Top to bottom", "Simultaneously", "Random order"], correct: 1 },
+                { q: "How do you handle errors in async/await?", options: ["Using try-catch blocks", "Using .catch() method", "Both A and B", "Neither - errors are impossible"], correct: 2 }
+            ],
+            dom: [
+                { q: "Which method returns the first element matching a CSS selector?", options: ["getElementsByClassName", "querySelectorAll", "getElementById", "querySelector"], correct: 3 },
+                { q: "What does element.classList.toggle() do?", options: ["Adds a class if missing, removes if present", "Lists all classes", "Replaces a class", "Returns class count"], correct: 0 },
+                { q: "How do you create a new DOM element?", options: ["document.createElement()", "document.newElement()", "element.appendChild()", "document.buildElement()"], correct: 0 },
+                { q: "What is event bubbling?", options: ["Events trigger from innermost to outermost element", "Events trigger from outermost to innermost element", "Events are cancelled", "Events trigger on specific elements only"], correct: 0 },
+                { q: "Which property is used to get/set the HTML content of an element?", options: ["textContent", "innerHTML", "outerHTML", "Both A and B"], correct: 3 }
+            ],
+            advanced: [
+                { q: "What is a generator function?", options: ["A function that generates random numbers", "A function that can be paused and resumed using yield", "A function that creates other functions", "A deprecated function type"], correct: 1 },
+                { q: "What does the Symbol type represent?", options: ["A type of string", "A unique identifier", "A number type", "A boolean type"], correct: 1 },
+                { q: "What is the purpose of BigInt?", options: ["To handle very large numbers beyond Number.MAX_SAFE_INTEGER", "To create big arrays", "To optimize memory usage", "To represent infinity"], correct: 0 },
+                { q: "What is currying?", options: ["A way to cook functions", "Transforming a function with multiple arguments into a sequence of functions with single arguments", "A debugging technique", "A type of loop"], correct: 1 },
+                { q: "What does the Proxy object allow you to do?", options: ["Create virtual DOM elements", "Create a custom behavior for fundamental operations like property lookup", "Compile code faster", "Access remote APIs"], correct: 1 }
+            ]
+        };
+
+        // Interview Questions Data
+        const interviewData = {
+            basics: [
+                { q: "What is the difference between null and undefined?", a: "<strong>null</strong> is an intentional absence of value (assigned explicitly), while <strong>undefined</strong> means a variable has been declared but not assigned any value. typeof null returns 'object' (historical bug), while typeof undefined returns 'undefined'." },
+                { q: "Explain the difference between == and ===?", a: "<strong>==</strong> (loose equality) compares values after type coercion, so '5' == 5 is true. <strong>===</strong> (strict equality) compares both value and type without coercion, so '5' === 5 is false. Always prefer === for predictable comparisons." },
+                { q: "What are the different ways to declare variables in JavaScript?", a: "<strong>var:</strong> Function-scoped, can be redeclared and updated (hoisted).<br><strong>let:</strong> Block-scoped, can be updated but not redeclared in the same scope.<br><strong>const:</strong> Block-scoped, cannot be updated or redeclared. Best practice: Use const by default, let when reassignment is needed, avoid var." },
+                { q: "What is hoisting?", a: "Hoisting is JavaScript's behavior of moving declarations to the top of their scope during compilation. var declarations are hoisted and initialized with undefined, let/const are hoisted but remain in the 'temporal dead zone' until initialization. Functions declared with function keyword are fully hoisted." },
+                { q: "Explain type coercion in JavaScript?", a: "Type coercion is automatic conversion of values from one data type to another. Occurs in operations like + (string + number = string), comparison operators (==), and boolean context. Can be explicit (Number(), String(), Boolean()) or implicit. Can lead to unexpected results, so use strict equality (===) and explicit conversions." }
+            ],
+            functions: [
+                { q: "What is a closure and how/why would you use one?", a: "A <strong>closure</strong> is a function that retains access to variables from its lexical scope even after the outer function has finished executing. Use cases: data privacy (module pattern), creating factory functions, maintaining state without global variables, and event handlers." },
+                { q: "Explain 'this' keyword in JavaScript?", a: "<strong>this</strong> refers to the context object where a function is called:<br>- In method calls: the object itself<br>- In standalone function calls: global object (window in browser, undefined in strict mode)<br>- In arrow functions: lexically scoped 'this'<br>- In constructors: the new instance being created<br>- With call/apply/bind: explicitly specified object" },
+                { q: "What are arrow functions and how do they differ from regular functions?", a: "<strong>Arrow functions</strong> (=>) have shorter syntax and don't have their own 'this' binding - they inherit 'this' from the enclosing scope. They cannot be used as constructors, don't have arguments object, and cannot be used as generator functions. Best for callbacks and methods that don't need their own 'this'." },
+                { q: "Explain the difference between function declaration and expression?", a: "<strong>Function declaration:</strong> Can be called before definition (hoisted), uses 'function' keyword at start of statement.<br><strong>Function expression:</strong> Assigned to a variable, not hoisted, can be anonymous or named. Declaration: function name() {}; Expression: const name = function() {}; or const name = function named() {};" },
+                { q: "What are higher-order functions?", a: "<strong>Higher-order functions</strong> are functions that either: (1) take one or more functions as arguments, or (2) return a function as their result. Examples: map(), filter(), reduce(), setTimeout(), event listeners. They enable functional programming patterns like composition and abstraction." }
+            ],
+            objects: [
+                { q: "Explain prototypal inheritance?", a: "JavaScript uses <strong>prototypal inheritance</strong> where objects can inherit properties and methods from other objects. Each object has a [[Prototype]] link to its parent. When accessing a property, JavaScript searches the object first, then walks up the prototype chain until found or undefined. Set with Object.create(prototype) or through constructor.prototype." },
+                { q: "What is the difference between shallow and deep copy?", a: "<strong>Shallow copy</strong> copies only the first level of properties; nested objects still reference the original. Methods: Object.assign(), spread operator {...obj}.<br><strong>Deep copy</strong> copies all levels recursively; no reference to original. Methods: JSON.parse(JSON.stringify(obj)), structuredClone(), or custom recursive function." },
+                { q: "How does 'new' keyword work?", a: "When called with <strong>new</strong>, a function acts as constructor:<br>1. Creates new empty object<br>2. Sets its [[Prototype]] to constructor's prototype<br>3. Binds 'this' to new object<br>4. Executes constructor function<br>5. Returns object (or 'this' if not object)" },
+                { q: "What are getters and setters?", a: "<strong>Getters</strong> and <strong>setters</strong> are object properties that execute a function when accessed or modified. Use <em>get propName()</em> and <em>set propName(value)</em> in object literals or Object.defineProperty(). They allow computed properties, validation, and maintaining encapsulation." },
+                { q: "Explain Object.defineProperty()?", a: "<strong>Object.defineProperty()</strong> adds or modifies a property on an object with fine-grained control through descriptors: value/writable, get/set, enumerable, and configurable. Allows creating accessor properties (with get/set), making properties read-only/writable, or hidden properties." }
+            ],
+            async: [
+                { q: "Explain the event loop?", a: "The <strong>event loop</strong> is JavaScript's mechanism for handling asynchronous operations:<br>1. Execute code from the call stack<br>2. Process the microtask queue (promises)<br>3. Process the macrotask queue (setTimeout, I/O, events)<br>4. Render DOM updates (in browsers)<br>5. Repeat. This single-threaded model ensures non-blocking behavior." },
+                { q: "What is the difference between setTimeout and setInterval?", a: "<strong>setTimeout</strong> executes a function once after a specified delay.<br><strong>setInterval</strong> executes a function repeatedly at specified intervals. Use clearTimeout(id) or clearInterval(id) to stop execution. setTimeout can be used recursively to create variable-rate intervals that won't drift." },
+                { q: "Explain Promise states?", a: "A <strong>Promise</strong> has three states:<br>- <strong>pending:</strong> Initial state, neither fulfilled nor rejected<br>- <strong>fulfilled:</strong> Operation completed successfully (resolved)<br>- <strong>rejected:</strong> Operation failed. Once settled (fulfilled/rejected), a promise cannot change state. This is the 'promise settled' concept." },
+                { q: "What is Promise chaining?", a: "<strong>Promise chaining</strong> is returning a new promise from .then() handlers to create sequential async operations. Each .then() receives the result of the previous promise. Errors propagate through the chain until caught. Enables cleaner async code vs. callback hell." },
+                { q: "Explain async/await?", a: "<strong>async/await</strong> is syntactic sugar over promises:<br>- <em>async</em> functions always return a promise<br>- <em>await</em> pauses async function execution until promise resolves<br>- Makes async code look synchronous<br>- Errors can be caught with try-catch<br>- Can be combined with Promise.all() for parallel operations" }
+            ],
+            advanced: [
+                { q: "What is the temporal dead zone?", a: "The <strong>Temporal Dead Zone (TDZ)</strong> is the period between entering scope and where let/const variables are initialized. Accessing them before initialization throws ReferenceError. Unlike var, let/const are not hoisted with initialization. Helps catch bugs from accessing variables before declaration." },
+                { q: "Explain currying with example?", a: "<strong>Currying</strong> transforms a function with multiple arguments into a sequence of functions, each taking one argument. Example:<br><code>const add = a => b => a + b;<br>add(5)(3); // 8<br>const add5 = add(5);<br>add5(3); // 8</code>Enables partial application and function composition." },
+                { q: "What is memoization?", a: "<strong>Memoization</strong> is an optimization technique that caches function results based on inputs. When the function is called again with same inputs, returns cached result instead of recomputing. Useful for expensive computations. Example: recursive Fibonacci with memoization goes from O(2^n) to O(n)." },
+                { q: "What is debouncing and throttling?", a: "<strong>Debouncing:</strong> Delays function execution until after a quiet period. Example: search autocomplete waits until user stops typing.<br><strong>Throttling:</strong> Limits function execution to at most once per interval. Example: scroll handlers. Both prevent excessive function calls for performance." },
+                { q: "Explain the module pattern?", a: "<strong>Module pattern</strong> uses IIFEs (Immediately Invoked Function Expressions) or closures to create private state and public API. Variables inside are private, only exposed via returned object. Pattern: <code>const module = (function() { let privateVar; return { publicMethod() {} }; })();</code>Provides encapsulation before ES6 modules." }
+            ]
+        };
+
+        // State variables
+        let currentTopic = 0;
+        let currentMCQ = 0;
+        let mcqScore = 0;
+        let mcqAnswered = false;
+        let userMCQAnswers = [];
+
+        // Initialize the app
+        function init() {
+            renderSidebar();
+            loadTopic(0);
+            loadExercise();
+            loadMCQs();
+            loadInterviewQuestions();
+            setupSearch();
+        }
+
+        // Render sidebar with topics
+        function renderSidebar() {
+            const nav = document.getElementById('topicNav');
+            const categories = [...new Set(topics.map(t => t.category))];
+            
+            let html = '';
+            categories.forEach(category => {
+                html += `<div class="mb-2">
+                    <h4 class="text-xs uppercase text-gray-500 font-semibold mb-2 px-2">${category}</h4>
+                    <div class="space-y-1">`;
+                
+                topics.filter(t => t.category === category).forEach((topic, index) => {
+                    html += `<a href="#" onclick="loadTopic(${index})" class="sidebar-item block px-3 py-2 rounded-lg text-sm hover:bg-gray-800 transition" data-topic="${index}">
+                        ${topic.title}
+                    </a>`;
+                });
+                
+                html += `</div></div>`;
+            });
+            
+            nav.innerHTML = html;
+        }
+
+        // Setup search functionality
+        function setupSearch() {
+            document.getElementById('searchTopics').addEventListener('input', function(e) {
+                const term = e.target.value.toLowerCase();
+                const items = document.querySelectorAll('.sidebar-item');
+                
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    item.style.display = text.includes(term) ? 'block' : 'none';
+                });
+            });
+        }
+
+        // Load topic content
+        function loadTopic(index) {
+            currentTopic = index;
+            const topic = topics[index];
+            
+            document.getElementById('topicTitle').textContent = topic.title;
+            document.getElementById('topicContent').innerHTML = topic.content;
+            
+            // Update active state in sidebar
+            document.querySelectorAll('.sidebar-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navigation functions
+        function nextTopic() {
+            if (currentTopic < topics.length - 1) {
+                loadTopic(currentTopic + 1);
+            }
+        }
+
+        function prevTopic() {
+            if (currentTopic > 0) {
+                loadTopic(currentTopic - 1);
+            }
+        }
+
+        // Show section (learn, practice, mcq, interview, error-handler)
+        function showSection(sectionId) {
+            document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+        // Exercise functions
+        function loadExercise() {
+            const index = document.getElementById('exerciseSelect').value;
+            const exercise = exercises[index];
+            document.getElementById('exerciseDesc').innerHTML = `<strong>Exercise ${parseInt(index) + 1}: ${exercise.title}</strong><br>${exercise.desc}`;
+            document.getElementById('codeEditor').value = exercise.starter;
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('testResults').innerHTML = '';
+        }
+
+        function resetCode() {
+            loadExercise();
+        }
+
+        function showSolution() {
+            const index = document.getElementById('exerciseSelect').value;
+            const exercise = exercises[index];
+            document.getElementById('codeEditor').value = exercise.solution;
+        }
+
+        function runCode() {
+            const code = document.getElementById('codeEditor').value;
+            const output = document.getElementById('output');
+            
+            // Capture console.log output
+            let logs = [];
+            const originalLog = console.log;
+            console.log = (...args) => {
+                logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' '));
+            };
+            
+            try {
+                // Use Function constructor to run code in controlled scope
+                const fn = new Function(code);
+                fn();
+                output.innerHTML = logs.join('\n') || 'Code executed successfully (no output)';
+                output.classList.remove('text-red-400');
+                output.classList.add('text-green-400');
+            } catch (error) {
+                output.innerHTML = `Error: ${error.message}`;
+                output.classList.remove('text-green-400');
+                output.classList.add('text-red-400');
+            } finally {
+                console.log = originalLog;
+            }
+        }
+
+        // MCQ functions
+        function loadMCQs() {
+            const category = document.getElementById('mcqCategory').value;
+            const mcqs = mcqData[category];
+            currentMCQ = 0;
+            mcqScore = 0;
+            mcqAnswered = false;
+            userMCQAnswers = new Array(mcqs.length).fill(null);
+            
+            document.getElementById('totalQ').textContent = mcqs.length;
+            document.getElementById('currentQ').textContent = 1;
+            document.getElementById('score').textContent = 0;
+            
+            displayMCQ();
+            updateQuizProgress();
+        }
+
+        function displayMCQ() {
+            const category = document.getElementById('mcqCategory').value;
+            const mcqs = mcqData[category];
+            const mcq = mcqs[currentMCQ];
+            
+            document.getElementById('currentQ').textContent = currentMCQ + 1;
+            document.getElementById('mcqQuestion').textContent = mcq.q;
+            
+            const optionsHtml = mcq.options.map((opt, i) => `
+                <button onclick="selectMCQOption(${i})" class="mcq-option w-full text-left px-4 py-3 border-2 rounded-lg transition ${userMCQAnswers[currentMCQ] === i ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-300'}">
+                    ${String.fromCharCode(65 + i)}. ${opt}
+                </button>
+            `).join('');
+            
+            document.getElementById('mcqOptions').innerHTML = optionsHtml;
+            document.getElementById('mcqResult').classList.add('hidden');
+            mcqAnswered = false;
+        }
+
+        function selectMCQOption(index) {
+            if (mcqAnswered) return;
+            userMCQAnswers[currentMCQ] = index;
+            displayMCQ();
+        }
+
+        function checkAnswer() {
+            const category = document.getElementById('mcqCategory').value;
+            const mcqs = mcqData[category];
+            const mcq = mcqs[currentMCQ];
+            const selected = userMCQAnswers[currentMCQ];
+            
+            if (selected === null) {
+                showToast('Please select an answer!');
+                return;
+            }
+            
+            mcqAnswered = true;
+            const isCorrect = selected === mcq.correct;
+            if (isCorrect) mcqScore++;
+            
+            document.getElementById('score').textContent = mcqScore;
+            
+            const resultDiv = document.getElementById('mcqResult');
+            resultDiv.classList.remove('hidden', 'bg-green-100', 'bg-red-100');
+            resultDiv.classList.add(isCorrect ? 'bg-green-100' : 'bg-red-100');
+            resultDiv.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">${isCorrect ? '✓' : '✗'}</span>
+                    <div>
+                        <strong>${isCorrect ? 'Correct!' : 'Incorrect'}</strong>
+                        ${!isCorrect ? `<p>The correct answer is: ${String.fromCharCode(65 + mcq.correct)}. ${mcq.options[mcq.correct]}</p>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            updateQuizProgress();
+        }
+
+        function nextMCQ() {
+            const category = document.getElementById('mcqCategory').value;
+            const mcqs = mcqData[category];
+            
+            if (currentMCQ < mcqs.length - 1) {
+                currentMCQ++;
+                displayMCQ();
+            }
+        }
+
+        function prevMCQ() {
+            if (currentMCQ > 0) {
+                currentMCQ--;
+                displayMCQ();
+            }
+        }
+
+        function updateQuizProgress() {
+            const category = document.getElementById('mcqCategory').value;
+            const mcqs = mcqData[category];
+            
+            const progressHtml = mcqs.map((mcq, i) => {
+                let status = 'unanswered';
+                if (userMCQAnswers[i] !== null) {
+                    status = userMCQAnswers[i] === mcq.correct ? 'correct' : 'incorrect';
+                }
+                return `<div class="flex items-center gap-2">
+                    <span class="w-6 h-6 flex items-center justify-center rounded-full ${status === 'correct' ? 'bg-green-500 text-white' : status === 'incorrect' ? 'bg-red-500 text-white' : 'bg-gray-200'}">${i + 1}</span>
+                    <span class="text-sm text-gray-600">${status}</span>
+                </div>`;
+            }).join('');
+            
+            document.getElementById('quizProgress').innerHTML = progressHtml;
+        }
+
+        // Interview functions
+        function loadInterviewQuestions() {
+            const category = document.getElementById('interviewCategory').value;
+            let questions = [];
+            
+            if (category === 'all') {
+                Object.keys(interviewData).forEach(cat => {
+                    questions = [...questions, ...interviewData[cat].map(q => ({ ...q, category: cat }))];
+                });
+            } else {
+                questions = interviewData[category].map(q => ({ ...q, category: category }));
+            }
+            
+            const html = questions.map((item, index) => `
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button onclick="toggleAnswer(${index})" class="w-full text-left px-4 py-3 bg-gray-50 hover:bg-gray-100 transition flex items-center justify-between">
+                        <span class="font-medium text-gray-800">Q${index + 1}: ${item.q}</span>
+                        <svg class="w-5 h-5 transform transition" id="arrow-${index}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-${index}" class="hidden px-4 py-3 bg-white border-t border-gray-200">
+                        <div class="prose text-gray-700">${item.a}</div>
+                        <span class="inline-block mt-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">${item.category}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('interviewQuestions').innerHTML = html || '<p class="text-gray-600">Select a category to view questions.</p>';
+        }
+
+        function toggleAnswer(index) {
+            const answerDiv = document.getElementById(`answer-${index}`);
+            const arrowIcon = document.getElementById(`arrow-${index}`);
+            
+            answerDiv.classList.toggle('hidden');
+            arrowIcon.classList.toggle('rotate-180');
+        }
+
+        // Error handler functions
+        const errorExamples = {
+            reference: {
+                code: `// ReferenceError - using undefined variable
+console.log(undefinedVariable);`,
+                fix: `// Define the variable first
+let definedVariable = "I exist!";
+console.log(definedVariable);`,
+                explanation: `<strong>ReferenceError</strong> occurs when trying to access a variable that hasn't been declared. Always declare variables before using them with let, const, or var.`
+            },
+            type: {
+                code: `// TypeError - calling non-function or accessing null
+let obj = null;
+console.log(obj.property);
+
+let num = 5;
+num(); // Trying to call number as function`,
+                fix: `// Check for null before accessing properties
+let obj = { property: "value" };
+console.log(obj.property);
+
+// Call functions properly
+function myFunc() { return "Hello"; }
+myFunc();`,
+                explanation: `<strong>TypeError</strong> occurs when an operation is performed on a value of inappropriate type. Check types with typeof and validate objects before accessing properties.`
+            },
+            syntax: {
+                code: `// SyntaxError - invalid JavaScript syntax
+function test( {
+    console.log("Missing parameter name")
+}`,
+                fix: `// Correct syntax with proper parameter name
+function test(param) {
+    console.log("Proper syntax!");
+}`,
+                explanation: `<strong>SyntaxError</strong> occurs when the code structure is invalid. JavaScript cannot parse the code. Use a code editor with linting and browser developer tools to catch these early.`
+            },
+            range: {
+                code: `// RangeError - invalid array length or recursion
+let arr = new Array(-1); // Invalid length
+
+function recursive() {
+    recursive(); // Infinite recursion
+}
+recursive();`,
+                fix: `// Use valid array lengths
+let arr = new Array(5); // Valid length
+
+// Add base case to prevent infinite recursion
+function recursive(count) {
+    if (count >= 1000) return; // Base case
+    recursive(count + 1);
+}`,
+                explanation: `<strong>RangeError</strong> occurs when a value is outside the allowed range. Common causes: invalid array lengths, too much recursion, or invalid number precision.`
+            },
+            custom: {
+                code: `// Custom error example
+function validateAge(age) {
+    if (age < 0) {
+        throw new Error("Age cannot be negative!");
+    }
+    if (age > 150) {
+        throw new Error("Age seems unrealistic!");
+    }
+    return true;
+}
+
+validateAge(-5);`,
+                fix: `// Proper error handling with try-catch
+function validateAge(age) {
+    if (age < 0) {
+        throw new Error("Age cannot be negative!");
+    }
+    if (age > 150) {
+        throw new Error("Age seems unrealistic!");
+    }
+    return true;
+}
+
+try {
+    validateAge(-5);
+} catch (error) {
+    console.log("Caught error:", error.message);
+    // Handle the error gracefully
+}`,
+                explanation: `<strong>Custom errors</strong> allow you to create application-specific error types. Always wrap potentially throwing code in try-catch blocks to handle errors gracefully.`
+            }
+        };
+
+        function runErrorCode() {
+            const errorType = document.getElementById('errorType').value;
+            const code = document.getElementById('errorCode').value;
+            const output = document.getElementById('errorOutput');
+            const explanation = document.getElementById('errorExplanation');
+            
+            let logs = [];
+            const originalLog = console.log;
+            console.log = (...args) => {
+                logs.push(args.map(a => String(a)).join(' '));
+            };
+            
+            try {
+                const fn = new Function(code);
+                fn();
+                output.innerHTML = logs.join('\n') || 'Code executed without errors';
+                output.classList.remove('text-red-400');
+                output.classList.add('text-green-400');
+                explanation.innerHTML = `<p class="text-green-600 font-medium">No error occurred! Try a different example.</p>`;
+            } catch (error) {
+                output.innerHTML = `<strong>${error.name}:</strong> ${error.message}\n${error.stack}`;
+                output.classList.remove('text-green-400');
+                output.classList.add('text-red-400');
+                explanation.innerHTML = `<p class="text-gray-700">This is a <strong>${error.name}</strong>. ${errorExamples[errorType].explanation}</p>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 mt-2">
+                        <p class="font-medium">Tip: Click "Show Fix" to see how to handle this error properly.</p>
+                    </div>`;
+            } finally {
+                console.log = originalLog;
+            }
+        }
+
+        function fixError() {
+            const errorType = document.getElementById('errorType').value;
+            const fix = errorExamples[errorType].fix;
+            document.getElementById('errorCode').value = fix;
+            
+            const explanation = document.getElementById('errorExplanation');
+            explanation.innerHTML = `<h4 class="font-semibold mb-2">Fixed Code:</h4>
+                <pre class="bg-gray-900 text-green-400 p-3 rounded-lg text-sm overflow-auto">${fix.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+                ${errorExamples[errorType].explanation}`;
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('translate-y-20');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20');
+            }, 2000);
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
